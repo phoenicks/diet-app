@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>30-Day Weight Loss Journey</title>
+    <style>
+        :root {
+            --bg-primary: #f0f2f5;
+            --bg-secondary: #ffffff;
+            --bg-accent: #e8ecf2;
+            --text-primary: #2d3748;
+            --text-secondary: #4a5568;
+            --shadow-light: #ffffff;
+            --shadow-dark: #c4c9d3;
+            --border-radius: 16px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg-primary);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--bg-primary);
+            min-height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px 30px;
+            background: var(--bg-primary);
+            border-radius: var(--border-radius);
+            margin-bottom: 30px;
+            box-shadow: 8px 8px 16px var(--shadow-dark),
+                        -8px -8px 16px var(--shadow-light);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .info-box {
+            background: var(--bg-secondary);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin: 0 20px 30px;
+            box-shadow: 8px 8px 16px var(--shadow-dark),
+                        -8px -8px 16px var(--shadow-light);
+        }
+
+        .info-box p {
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .info-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-box strong {
+            color: var(--text-primary);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 0 20px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 8px 8px 16px var(--shadow-dark),
+                        -8px -8px 16px var(--shadow-light);
+        }
+
+        th, td {
+            padding: 20px 25px;
+            text-align: left;
+        }
+
+        th {
+            background: var(--bg-secondary);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            border-bottom: 2px solid var(--bg-accent);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        td {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--bg-accent);
+            transition: var(--transition);
+        }
+
+        tr:hover td {
+            background: var(--bg-accent);
+            transform: translateY(-2px);
+            box-shadow: 4px 4px 8px var(--shadow-dark),
+                        -4px -4px 8px var(--shadow-light);
+        }
+
+        .day-cell {
+            font-weight: 600;
+            color: var(--text-primary);
+            min-width: 80px;
+            background: var(--bg-secondary);
+        }
+
+        .meal-text {
+            max-width: 220px;
+            word-wrap: break-word;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            line-height: 1.5;
+        }
+
+        .checkbox-cell {
+            text-align: center;
+            width: 50px;
+            padding: 0 !important;
+        }
+
+        .checkbox-cell input {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #4facfe;
+            border-radius: 4px;
+            margin: 0;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 768px) {
+            th, td {
+                padding: 15px 20px;
+            }
+
+            header h1 {
+                font-size: 2rem;
+            }
+
+            header p {
+                font-size: 1.1rem;
+            }
+
+            .meal-text {
+                max-width: 180px;
+                font-size: 0.9rem;
+            }
+
+            .info-box {
+                margin: 0 10px;
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            table {
+                display: block;
+                overflow-x: auto;
+            }
+
+            th, td {
+                padding: 12px;
+                font-size: 0.85rem;
+            }
+
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            .checkbox-cell input {
+                width: 18px;
+                height: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>30-Day Weight Loss Journey</h1>
+            <p>From 118 kg to 108 kg - Healthy Indian Diet Plan</p>
+        </header>
+
+        <div class="info-box">
+            <p><strong>Goal:</strong> Lose 10 kg in 30 days with balanced, nutritious Indian meals.</p>
+            <p><strong>Important:</strong> This plan avoids seafood and excludes non-vegetarian meals on Tuesdays. Stay hydrated, exercise regularly, and consult a healthcare professional before starting any diet plan.</p>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Day</th>
+                    <th>Breakfast</th>
+                    <th>✓</th>
+                    <th>Lunch</th>
+                    <th>✓</th>
+                    <th>Dinner</th>
+                    <th>✓</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="day-cell"><strong>Day 1</strong></td>
+                    <td class="meal-text">Moong Dal Chilla with Mint Chutney + 1 boiled egg</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Brown Rice (1 cup) + Rajma Curry + Cucumber Raita</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Palak Paneer (100g paneer) + 2 Rotis + Salad</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                </tr>
+                <tr>
+                    <td class="day-cell"><strong>Day 2</strong></td>
+                    <td class="meal-text">Vegetable Oats Upma + Green Tea</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Quinoa Biryani + Raita (vegetarian)</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Chicken Curry (100g) + 2 Rotis + Steamed Broccoli</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                </tr>
+                <tr>
+                    <td class="day-cell"><strong>Day 3</strong></td>
+                    <td class="meal-text">Idli (2 pcs) + Sambar + Coconut Chutney</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Bajra Roti + Lauki Kofta Curry + Salad</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Fish-free: Egg Bhurji (2 eggs) + Multigrain Toast + Tomato Slices</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                </tr>
+                <tr>
+                    <td class="day-cell"><strong>Day 4</strong></td>
+                    <td class="meal-text">Paneer Bhurji (100g) + 2 Multigrain Toast</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Brown Rice + Chole + Onion-Tomato Salad</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Grilled Chicken (100g) + Quinoa Salad + Lemon</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                </tr>
+                <tr>
+                    <td class="day-cell"><strong>Day 5</strong></td>
+                    <td class="meal-text">Vegetable Dalia + Curd</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Millet Roti + Mix Veg Curry + Curd</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Fish-free: Chicken Tikka (100g) + Mint Chutney + Sauteed Spinach</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                </tr>
+                <tr>
+                    <td class="day-cell"><strong>Day 6</strong></td>
+                    <td class="meal-text">Besan Chilla + Green Chutney + 1 Egg White</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Brown Rice + Lauki Chana Dal + Salad</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Paneer Butter Masala (100g paneer) + 2 Rotis + Salad</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                </tr>
+                <tr>
+                    <td class="day-cell"><strong>Day 7</strong></td>
+                    <td class="meal-text">Poha + Peanuts + Lemon + Curd</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Vegetarian: Khichdi + Kadhi + Papad</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Grilled Fish Avoided: Instead, Egg Curry (2 eggs) + Brown Rice + Salad</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                </tr>
+                <tr>
+                    <td class="day-cell"><strong>Day 8</strong></td>
+                    <td class="meal-text">Moong Dal Chilla + Mint Chutney + 1 boiled egg</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Brown Rice + Rajma Curry + Cucumber Raita</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Palak Paneer (100g paneer) + 2 Rotis + Salad</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                </tr>
+                <tr>
+                    <td class="day-cell"><strong>Day 9</strong></td>
+                    <td class="meal-text">Vegetable Oats Upma + Green Tea</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Quinoa Biryani + Raita (vegetarian)</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Chicken Curry (100g) + 2 Rotis + Steamed Broccoli</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                </tr>
+                <tr>
+                    <td class="day-cell"><strong>Day 10</strong></td>
+                    <td class="meal-text">Idli (2 pcs) + Sambar + Coconut Chutney</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Bajra Roti + Lauki Kofta Curry + Salad</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Fish-free: Egg Bhurji (2 eggs) + Multigrain Toast + Tomato Slices</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                </tr>
+                <tr>
+                    <td class="day-cell"><strong>Day 11</strong></td>
+                    <td class="meal-text">Paneer Bhurji (100g) + 2 Multigrain Toast</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Brown Rice + Chole + Onion-Tomato Salad</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Grilled Chicken (100g) + Quinoa Salad + Lemon</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                </tr>
+                <tr>
+                    <td class="day-cell"><strong>Day 12</strong></td>
+                    <td class="meal-text">Vegetable Dalia + Curd</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Millet Roti + Mix Veg Curry + Curd</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Fish-free: Chicken Tikka (100g) + Mint Chutney + Sauteed Spinach</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                </tr>
+                <tr>
+                    <td class="day-cell"><strong>Day 13</strong></td>
+                    <td class="meal-text">Besan Chilla + Green Chutney + 1 Egg White</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Brown Rice + Lauki Chana Dal + Salad</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Paneer Butter Masala (100g paneer) + 2 Rotis + Salad</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                </tr>
+                <tr>
+                    <td class="day-cell"><strong>Day 14</strong></td>
+                    <td class="meal-text">Poha + Peanuts + Lemon + Curd</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Vegetarian: Khichdi + Kadhi + Papad</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Grilled Fish Avoided: Instead, Egg Curry (2 eggs) + Brown Rice + Salad</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                </tr>
+                <tr>
+                    <td class="day-cell"><strong>Day 15</strong></td>
+                    <td class="meal-text">Moong Dal Chilla + Mint Chutney + 1 boiled egg</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Brown Rice + Rajma Curry + Cucumber Raita</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Palak Paneer (100g paneer) + 2 Rotis + Salad</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                </tr>
+                <tr>
+                    <td class="day-cell"><strong>Day 16</strong></td>
+                    <td class="meal-text">Vegetable Oats Upma + Green Tea</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Quinoa Biryani + Raita (vegetarian)</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Chicken Curry (100g) + 2 Rotis + Steamed Broccoli</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                </tr>
+                <tr>
+                    <td class="day-cell"><strong>Day 17</strong></td>
+                    <td class="meal-text">Idli (2 pcs) + Sambar + Coconut Chutney</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Bajra Roti + Lauki Kofta Curry + Salad</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Fish-free: Egg Bhurji (2 eggs) + Multigrain Toast + Tomato Slices</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                </tr>
+                <tr>
+                    <td class="day-cell"><strong>Day 18</strong></td>
+                    <td class="meal-text">Paneer Bhurji (100g) + 2 Multigrain Toast</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Brown Rice + Chole + Onion-Tomato Salad</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Grilled Chicken (100g) + Quinoa Salad + Lemon</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                </tr>
+                <tr>
+                    <td class="day-cell"><strong>Day 19</strong></td>
+                    <td class="meal-text">Vegetable Dalia + Curd</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Millet Roti + Mix Veg Curry + Curd</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Fish-free: Chicken Tikka (100g) + Mint Chutney + Sauteed Spinach</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                </tr>
+                <tr>
+                    <td class="day-cell"><strong>Day 20</strong></td>
+                    <td class="meal-text">Besan Chilla + Green Chutney + 1 Egg White</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Brown Rice + Lauki Chana Dal + Salad</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Paneer Butter Masala (100g paneer) + 2 Rotis + Salad</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                </tr>
+                <tr>
+                    <td class="day-cell"><strong>Day 21</strong></td>
+                    <td class="meal-text">Poha + Peanuts + Lemon + Curd</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Vegetarian: Khichdi + Kadhi + Papad</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Grilled Fish Avoided: Instead, Egg Curry (2 eggs) + Brown Rice + Salad</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                </tr>
+                <tr>
+                    <td class="day-cell"><strong>Day 22</strong></td>
+                    <td class="meal-text">Moong Dal Chilla + Mint Chutney + 1 boiled egg</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Brown Rice + Rajma Curry + Cucumber Raita</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Palak Paneer (100g paneer) + 2 Rotis + Salad</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                </tr>
+                <tr>
+                    <td class="day-cell"><strong>Day 23</strong></td>
+                    <td class="meal-text">Vegetable Oats Upma + Green Tea</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Quinoa Biryani + Raita (vegetarian)</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Chicken Curry (100g) + 2 Rotis + Steamed Broccoli</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                </tr>
+                <tr>
+                    <td class="day-cell"><strong>Day 24</strong></td>
+                    <td class="meal-text">Idli (2 pcs) + Sambar + Coconut Chutney</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Bajra Roti + Lauki Kofta Curry + Salad</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Fish-free: Egg Bhurji (2 eggs) + Multigrain Toast + Tomato Slices</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                </tr>
+                <tr>
+                    <td class="day-cell"><strong>Day 25</strong></td>
+                    <td class="meal-text">Paneer Bhurji (100g) + 2 Multigrain Toast</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Brown Rice + Chole + Onion-Tomato Salad</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Grilled Chicken (100g) + Quinoa Salad + Lemon</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                </tr>
+                <tr>
+                    <td class="day-cell"><strong>Day 26</strong></td>
+                    <td class="meal-text">Vegetable Dalia + Curd</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Millet Roti + Mix Veg Curry + Curd</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Fish-free: Chicken Tikka (100g) + Mint Chutney + Sauteed Spinach</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                </tr>
+                <tr>
+                    <td class="day-cell"><strong>Day 27</strong></td>
+                    <td class="meal-text">Besan Chilla + Green Chutney + 1 Egg White</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Brown Rice + Lauki Chana Dal + Salad</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Paneer Butter Masala (100g paneer) + 2 Rotis + Salad</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                </tr>
+                <tr>
+                    <td class="day-cell"><strong>Day 28</strong></td>
+                    <td class="meal-text">Poha + Peanuts + Lemon + Curd</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Vegetarian: Khichdi + Kadhi + Papad</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Grilled Fish Avoided: Instead, Egg Curry (2 eggs) + Brown Rice + Salad</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                </tr>
+                <tr>
+                    <td class="day-cell"><strong>Day 29</strong></td>
+                    <td class="meal-text">Moong Dal Chilla + Mint Chutney + 1 boiled egg</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Brown Rice + Rajma Curry + Cucumber Raita</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Palak Paneer (100g paneer) + 2 Rotis + Salad</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                </tr>
+                <tr>
+                    <td class="day-cell"><strong>Day 30</strong></td>
+                    <td class="meal-text">Vegetable Oats Upma + Green Tea</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Quinoa Biryani + Raita (vegetarian)</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                    <td class="meal-text">Chicken Curry (100g) + 2 Rotis + Steamed Broccoli</td>
+                    <td class="checkbox-cell"><input type="checkbox"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="footer">
+            <p>Remember: Consistency is key. Track your progress, stay active, and consult a nutritionist for personalized advice.</p>
+            <p>© 2026 Weight Loss Journey Plan</p>
+        </div>
+    </div>
+</body>
+</html>
